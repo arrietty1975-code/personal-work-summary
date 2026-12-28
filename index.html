@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>个人工作总结 · 李佳钰</title>
+<style>
+  :root{
+    --navy:#12344f;
+    --navy-2:#1b4d6e;
+    --blue:#2c6f95;
+    --blue-soft:#e9f3f8;
+    --sky:#f4f8fb;
+    --line:#dce6ed;
+    --ink:#22313a;
+    --muted:#687985;
+    --gold:#b58a4b;
+    --white:#fff;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:linear-gradient(180deg,#eef3f7 0,#f5f8fa 380px,#f5f8fa 100%);
+    color:var(--ink);
+    font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;
+    line-height:1.85;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--blue);}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    position:relative;
+    overflow:hidden;
+    background:
+      radial-gradient(circle at 86% 16%,rgba(181,138,75,.34),transparent 36%),
+      radial-gradient(circle at 8% 110%,rgba(78,150,190,.35),transparent 42%),
+      linear-gradient(135deg,#0e2a40 0%,#16425f 55%,#236185 100%);
+    color:#fff;
+    padding:52px 24px 98px;
+  }
+  .hero::after{
+    content:"";
+    position:absolute;
+    right:-90px;top:-120px;width:360px;height:360px;
+    border:1px solid rgba(255,255,255,.12);
+    border-radius:50%;
+    box-shadow:0 0 0 46px rgba(255,255,255,.035),0 0 0 94px rgba(255,255,255,.025);
+    pointer-events:none;
+  }
+  .hero-inner{
+    position:relative;
+    z-index:1;
+    max-width:1180px;
+    margin:0 auto;
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-end;
+    gap:36px;
+  }
+  .kicker{
+    font-size:11px;
+    font-weight:700;
+    letter-spacing:4px;
+    color:#bcd8e9;
+    margin-bottom:10px;
+  }
+  .hero h1{
+    font-family:"Songti SC","STSong","Noto Serif CJK SC",serif;
+    font-size:46px;
+    line-height:1.1;
+    letter-spacing:6px;
+    font-weight:700;
+  }
+  .hero-sub{
+    margin-top:14px;
+    font-size:15px;
+    color:#dbe9f2;
+    letter-spacing:.4px;
+  }
+  .hero-sub .dot{margin:0 10px;color:rgba(255,255,255,.4);}
+  .hero-contact{
+    margin-top:10px;
+    font-size:13.5px;
+    color:#bdd4e3;
+    letter-spacing:.2px;
+  }
+  .hero-contact a{color:#e6f1f7;text-decoration:none;border-bottom:1px solid rgba(230,241,247,.35);}
+  .hero-contact a:hover{border-bottom-color:#fff;}
+  .hero-stats{
+    flex:none;
+    display:grid;
+    grid-template-columns:repeat(2,132px);
+    gap:10px;
+  }
+  .stat{
+    background:rgba(255,255,255,.09);
+    border:1px solid rgba(255,255,255,.18);
+    border-radius:14px;
+    padding:12px 16px;
+    backdrop-filter:blur(4px);
+  }
+  .stat b{
+    display:block;
+    font-size:24px;
+    line-height:1.2;
+    color:#fff;
+    font-weight:700;
+    letter-spacing:.4px;
+  }
+  .stat span{
+    display:block;
+    margin-top:3px;
+    font-size:11.5px;
+    color:#bdd4e3;
+    letter-spacing:.3px;
+  }
+
+  /* ---------- Layout ---------- */
+  .layout{
+    position:relative;
+    max-width:1180px;
+    margin:-58px auto 64px;
+    padding:0 24px;
+    display:grid;
+    grid-template-columns:214px minmax(0,1fr);
+    gap:24px;
+    align-items:start;
+  }
+  .toc{
+    position:sticky;
+    top:22px;
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:18px 12px 14px;
+    box-shadow:0 14px 34px rgba(18,52,79,.09);
+  }
+  .toc-title{
+    padding:0 10px;
+    font-size:11px;
+    font-weight:700;
+    letter-spacing:2.4px;
+    color:var(--muted);
+    margin-bottom:8px;
+  }
+  .toc a{
+    display:block;
+    padding:6px 10px;
+    border-radius:8px;
+    color:#485965;
+    font-size:13.5px;
+    line-height:1.55;
+    text-decoration:none;
+    transition:background .15s,color .15s;
+  }
+  .toc a:hover{background:var(--sky);color:var(--navy);}
+  .toc a.sub{padding-left:22px;font-size:12.5px;color:#6f7f8b;}
+  .toc a.active{background:var(--blue-soft);color:var(--navy);font-weight:700;}
+  .toc-divider{height:1px;background:#eef3f6;margin:10px 6px;}
+  .print-btn{
+    width:100%;
+    margin-top:6px;
+    padding:9px 10px;
+    border:1px solid #cfe0ea;
+    border-radius:10px;
+    background:var(--sky);
+    color:var(--navy);
+    font-size:13px;
+    font-weight:600;
+    font-family:inherit;
+    cursor:pointer;
+    transition:background .15s,border-color .15s;
+  }
+  .print-btn:hover{background:var(--blue-soft);border-color:#b4d0df;}
+
+  main{min-width:0;}
+  .card{
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:18px;
+    padding:30px 34px;
+    margin-bottom:22px;
+    box-shadow:0 12px 30px rgba(18,52,79,.065);
+    scroll-margin-top:22px;
+  }
+  .card:last-child{margin-bottom:0;}
+
+  h2.sec-title{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    font-size:22px;
+    line-height:1.35;
+    letter-spacing:1px;
+    color:var(--navy);
+    margin:0 0 20px;
+  }
+  h2.sec-title::before{
+    content:"";
+    flex:none;
+    width:6px;height:24px;
+    border-radius:4px;
+    background:linear-gradient(180deg,#3f8ab3,var(--navy));
+  }
+  h3.sub-title{
+    font-size:17.5px;
+    line-height:1.5;
+    letter-spacing:.4px;
+    color:var(--navy);
+    margin:24px 0 12px;
+    padding-bottom:8px;
+    border-bottom:1px dashed #d9e5ec;
+    scroll-margin-top:22px;
+  }
+  .card > h3.sub-title:first-of-type{margin-top:6px;}
+  h4.mini-title{
+    display:flex;
+    align-items:center;
+    gap:9px;
+    font-size:15.5px;
+    line-height:1.5;
+    letter-spacing:.3px;
+    color:var(--navy-2);
+    margin:20px 0 10px;
+  }
+  h4.mini-title::before{
+    content:"";
+    flex:none;
+    width:7px;height:7px;
+    border-radius:50%;
+    background:var(--gold);
+  }
+  p{font-size:14.5px;line-height:1.88;margin:8px 0;color:#2c3b45;text-align:justify;}
+  p.lead{color:#41525d;}
+
+  /* ---------- Tags & callouts ---------- */
+  .tag{
+    display:inline-block;
+    font-size:12px;
+    line-height:1.6;
+    font-weight:700;
+    letter-spacing:.4px;
+    padding:1px 10px;
+    border-radius:999px;
+    margin-right:8px;
+    vertical-align:2px;
+  }
+  .tag.blue{background:var(--blue-soft);color:#1f6085;}
+  .tag.gold{background:#faf3e7;color:#8a642c;}
+  .tag.dark{background:#e9eff4;color:#173c56;}
+  .callout{
+    margin:14px 0 4px;
+    padding:11px 15px;
+    border-left:3px solid var(--gold);
+    border-radius:0 10px 10px 0;
+    background:#fbf8f2;
+  }
+  .callout p{margin:0;font-size:14px;color:#4a4338;}
+
+  /* ---------- Profile ---------- */
+  .info-grid{
+    display:grid;
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:10px;
+    margin:4px 0 16px;
+  }
+  .info-item{
+    background:var(--sky);
+    border:1px solid #e6eef3;
+    border-radius:10px;
+    padding:9px 12px;
+  }
+  .info-item span{
+    display:block;
+    font-size:11.5px;
+    color:var(--muted);
+    margin-bottom:1px;
+  }
+  .info-item b{
+    display:block;
+    font-size:13.5px;
+    font-weight:600;
+    color:var(--navy);
+    word-break:break-all;
+  }
+  .skill-box{
+    background:var(--sky);
+    border:1px solid #e6eef3;
+    border-radius:12px;
+    padding:13px 16px;
+  }
+  .skill-box .skill-label{
+    display:block;
+    font-size:13px;
+    font-weight:700;
+    color:var(--navy);
+    margin-bottom:2px;
+  }
+  .skill-box p{margin:0;font-size:14px;color:#33434e;text-align:left;}
+
+  .timeline{
+    list-style:none;
+    margin:8px 0 0 6px;
+    padding-left:20px;
+    border-left:2px solid #d7e6ef;
+  }
+  .timeline li{
+    position:relative;
+    padding:5px 0;
+    font-size:14.5px;
+    color:#2c3b45;
+  }
+  .timeline li::before{
+    content:"";
+    position:absolute;
+    left:-26px;top:14px;
+    width:10px;height:10px;
+    border-radius:50%;
+    background:#fff;
+    border:2.5px solid var(--blue);
+  }
+
+  /* ---------- Lists ---------- */
+  ul.clean,ol.num{list-style:none;margin:8px 0 0;padding:0;}
+  ul.clean > li{
+    position:relative;
+    padding-left:18px;
+    margin:8px 0;
+    font-size:14.5px;
+    line-height:1.85;
+    color:#2c3b45;
+    text-align:justify;
+  }
+  ul.clean > li::before{
+    content:"";
+    position:absolute;
+    left:2px;top:.72em;
+    width:6px;height:6px;
+    border-radius:50%;
+    background:var(--blue);
+  }
+  ul.clean li strong{color:var(--navy);font-weight:700;}
+  ul.clean ul.sub{
+    list-style:none;
+    margin:8px 0 6px;
+    padding:12px 14px;
+    background:var(--sky);
+    border:1px solid #e7eff4;
+    border-radius:10px;
+  }
+  ul.clean ul.sub > li{
+    position:relative;
+    padding-left:15px;
+    margin:6px 0;
+    font-size:13.8px;
+    line-height:1.8;
+    color:#3b4b56;
+    text-align:justify;
+  }
+  ul.clean ul.sub > li::before{
+    content:"";
+    position:absolute;
+    left:1px;top:.78em;
+    width:5px;height:5px;
+    border-radius:50%;
+    border:1.5px solid var(--blue);
+    background:#fff;
+  }
+  ol.num{counter-reset:n;}
+  ol.num > li{
+    counter-increment:n;
+    position:relative;
+    padding-left:32px;
+    margin:10px 0;
+    font-size:14.5px;
+    line-height:1.85;
+    color:#2c3b45;
+    text-align:justify;
+  }
+  ol.num > li::before{
+    content:counter(n);
+    position:absolute;
+    left:0;top:.32em;
+    width:21px;height:21px;
+    border-radius:50%;
+    background:var(--blue-soft);
+    color:#1f6085;
+    font-size:12px;
+    font-weight:700;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    line-height:1;
+  }
+  ol.num > li strong{color:var(--navy);font-weight:700;}
+
+  ol.steps{
+    counter-reset:s;
+    list-style:none;
+    margin:10px 0 0;
+    display:grid;
+    gap:8px;
+  }
+  ol.steps > li{
+    counter-increment:s;
+    display:flex;
+    gap:12px;
+    padding:10px 14px;
+    background:var(--sky);
+    border:1px solid #e7eff4;
+    border-radius:11px;
+    font-size:14px;
+    line-height:1.8;
+    color:#2f3f4a;
+  }
+  ol.steps > li::before{
+    content:counter(s,lower-alpha);
+    flex:none;
+    width:22px;height:22px;
+    margin-top:3px;
+    border-radius:7px;
+    background:linear-gradient(135deg,#3c86af,var(--navy));
+    color:#fff;
+    font-size:12px;
+    font-weight:700;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+  ol.steps > li strong{color:var(--navy);font-weight:700;}
+
+  /* ---------- Links & resources ---------- */
+  .inline-file{
+    display:inline-flex;
+    align-items:center;
+    gap:5px;
+    padding:2px 10px;
+    border-radius:8px;
+    background:var(--blue-soft);
+    border:1px solid #cfe3ee;
+    color:#1a5a7e;
+    font-size:13.5px;
+    font-weight:600;
+    text-decoration:none;
+    word-break:break-all;
+    transition:background .15s,border-color .15s;
+    vertical-align:baseline;
+  }
+  .inline-file:hover{background:#dcecf5;border-color:#a9cddf;}
+  .inline-file .arrow{font-size:11px;color:#4b7f9d;}
+
+  .figure{
+    margin:18px 0 6px;
+    border:1px solid var(--line);
+    border-radius:14px;
+    overflow:hidden;
+    background:#f8fafc;
+    transition:box-shadow .2s,border-color .2s;
+  }
+  .figure:hover{box-shadow:0 12px 28px rgba(18,52,79,.10);border-color:#c6d9e4;}
+  .figure a{display:block;cursor:zoom-in;}
+  .figure img{display:block;width:100%;height:auto;background:#fff;}
+  .figure figcaption{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:10px;
+    padding:8px 14px;
+    background:#fff;
+    border-top:1px solid #eef3f6;
+    font-size:12px;
+    color:var(--muted);
+  }
+  .figure figcaption .hint{white-space:nowrap;color:var(--blue);font-weight:600;}
+
+  /* ---------- Attachments ---------- */
+  .files{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:10px;
+    margin-top:12px;
+  }
+  .file-card{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    padding:11px 13px;
+    border:1px solid var(--line);
+    border-radius:12px;
+    background:#fff;
+    color:var(--ink);
+    text-decoration:none;
+    transition:transform .15s,border-color .15s,box-shadow .15s,background .15s;
+  }
+  .file-card:hover{
+    transform:translateY(-1px);
+    border-color:#aacbdb;
+    background:#f8fcfe;
+    box-shadow:0 9px 22px rgba(18,52,79,.08);
+  }
+  .file-badge{
+    flex:none;
+    width:40px;height:40px;
+    border-radius:10px;
+    background:#fdeeee;
+    color:#c0392b;
+    font-size:10.5px;
+    font-weight:800;
+    letter-spacing:.06em;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+  .file-info{min-width:0;flex:1;}
+  .file-info b{
+    display:block;
+    font-size:13.4px;
+    line-height:1.5;
+    font-weight:600;
+    color:var(--navy);
+    word-break:break-word;
+  }
+  .file-info small{
+    display:block;
+    margin-top:1px;
+    font-size:11.5px;
+    color:var(--muted);
+  }
+  .file-arrow{flex:none;color:#8fa5b3;font-size:14px;}
+
+  .tbd-block{
+    display:grid;
+    gap:10px;
+    margin-top:10px;
+  }
+  .tbd-item{
+    background:var(--sky);
+    border:1px solid #e6eef3;
+    border-left:3px solid var(--blue);
+    border-radius:0 11px 11px 0;
+    padding:12px 16px;
+    font-size:14.5px;
+    line-height:1.85;
+    color:#2c3b45;
+    text-align:justify;
+  }
+  .tbd-item strong{color:var(--navy);font-weight:700;}
+
+  .formula{
+    display:inline;
+    padding:1px 6px;
+    border-radius:6px;
+    background:var(--sky);
+    border:1px solid #e7eff4;
+    font-size:13.2px;
+    color:#28414f;
+    word-break:break-word;
+  }
+
+  .footer{
+    text-align:center;
+    padding:6px 0 0;
+    font-size:12px;
+    color:#93a4b0;
+    letter-spacing:1px;
+  }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width:980px){
+    .hero-inner{flex-direction:column;align-items:flex-start;gap:24px;}
+    .hero-stats{grid-template-columns:repeat(4,minmax(0,1fr));width:100%;}
+    .layout{grid-template-columns:1fr;margin-top:-46px;}
+    .toc{position:static;display:flex;flex-wrap:wrap;align-items:center;gap:4px;padding:12px;}
+    .toc-title{width:100%;padding:0 6px;margin-bottom:2px;}
+    .toc a{padding:4px 9px;font-size:12.5px;}
+    .toc a.sub{display:none;}
+    .toc-divider{display:none;}
+    .print-btn{width:auto;margin:4px;}
+  }
+  @media (max-width:680px){
+    .hero{padding:38px 18px 82px;}
+    .hero h1{font-size:36px;}
+    .hero-stats{grid-template-columns:repeat(2,minmax(0,1fr));}
+    .layout{padding:0 14px;}
+    .card{padding:22px 18px;border-radius:14px;}
+    .info-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
+    .files{grid-template-columns:1fr;}
+    ol.steps > li{padding:9px 11px;}
+  }
+
+  /* ---------- Print ---------- */
+  @media print{
+    @page{size:A4;margin:12mm 12mm 12mm;}
+    *{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+    body{background:#fff;}
+    .hero{padding:30px 28px 36px;border-radius:0;}
+    .hero h1{font-size:34px;}
+    .layout{display:block;max-width:none;margin:18px 0 0;padding:0;}
+    .toc,.no-print{display:none !important;}
+    .card{box-shadow:none;border:none;border-radius:0;padding:0 0 16px;margin-bottom:16px;}
+    h2.sec-title{font-size:19px;}
+    .figure,.info-item,.file-card,ol.steps > li,.callout,.tbd-item,ul.clean ul.sub{break-inside:avoid;}
+    .figure img{max-height:150mm;object-fit:contain;background:#fff;}
+    .figure a{cursor:default;}
+    .footer{padding-top:10px;}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div>
+      <div class="kicker">PERSONAL WORK SUMMARY</div>
+      <h1>个人工作总结</h1>
+      <div class="hero-sub">李佳钰<span class="dot">·</span>应用统计学硕士<span class="dot">·</span>数据分析师</div>
+      <div class="hero-contact">
+        手机：17357781609<span class="dot">·</span>邮箱：<a href="mailto:Arrietty1975@163.com">Arrietty1975@163.com</a>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><b>3年</b><span>数据分析经验</span></div>
+      <div class="stat"><b>400+</b><span>累计取数需求</span></div>
+      <div class="stat"><b>60+</b><span>建设与修改看板</span></div>
+      <div class="stat"><b>25+</b><span>上线中间表</span></div>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="toc no-print">
+    <div class="toc-title">目录 CONTENTS</div>
+    <a href="#s1">1. 自我介绍</a>
+    <a class="sub" href="#s1-1">1.1 个人简介</a>
+    <a class="sub" href="#s1-2">1.2 工作/实习经历</a>
+    <a href="#s2">2. AI提效应用</a>
+    <a class="sub" href="#s2-1">2.1 工作辅助提效</a>
+    <a class="sub" href="#s2-2">2.2 AI小工具制作</a>
+    <a href="#s3">3. 工作业绩及成果</a>
+    <a class="sub" href="#s3-1">3.1 相关项目</a>
+    <a class="sub" href="#s3-2">3.2 专题分析</a>
+    <a class="sub" href="#s3-3">3.3 日常数据需求</a>
+    <a class="sub" href="#s3-4">组内分享附件</a>
+    <a href="#s4">3. 优势与待提升</a>
+    <a class="sub" href="#s4-1">3.1 优势</a>
+    <a class="sub" href="#s4-2">3.2 待提升</a>
+    <div class="toc-divider"></div>
+    <button class="print-btn" type="button" onclick="window.print()">打印 / 导出 PDF</button>
+  </aside>
+
+  <main>
+    <!-- ==================== 1. 自我介绍 ==================== -->
+    <section class="card" id="s1">
+      <h2 class="sec-title">1. 自我介绍</h2>
+
+      <h3 class="sub-title" id="s1-1">1.1 个人简介</h3>
+      <div class="info-grid">
+        <div class="info-item"><span>姓名</span><b>李佳钰</b></div>
+        <div class="info-item"><span>性别</span><b>女</b></div>
+        <div class="info-item"><span>年龄</span><b>27</b></div>
+        <div class="info-item"><span>籍贯</span><b>安徽省宿州市</b></div>
+        <div class="info-item"><span>专业</span><b>应用统计学</b></div>
+        <div class="info-item"><span>学历</span><b>北京交通大学硕士</b></div>
+        <div class="info-item"><span>手机号</span><b>17357781609</b></div>
+        <div class="info-item"><span>邮箱</span><b><a href="mailto:Arrietty1975@163.com" style="text-decoration:none;color:inherit;">Arrietty1975@163.com</a></b></div>
+      </div>
+      <div class="skill-box">
+        <span class="skill-label">专业技能：</span>
+        <p>数据分析工具：SQL；统计方法：假设检验、回归分析、因果推断（DID/PSM）机器学习：决策树；语言能力：英语（六级）；</p>
+      </div>
+
+      <h3 class="sub-title" id="s1-2">1.2 工作/实习经历</h3>
+      <ul class="timeline">
+        <li>2023.05-至今-什么值得买事业部-数据分析师</li>
+        <li>2022.06-2022.10-知乎-数据分析实习生</li>
+        <li>2021.12-2022.02-美团-数据分析实习生</li>
+      </ul>
+    </section>
+
+    <!-- ==================== 2. AI提效应用 ==================== -->
+    <section class="card" id="s2">
+      <h2 class="sec-title">2. AI提效应用</h2>
+
+      <h3 class="sub-title" id="s2-1">2.1 工作辅助提效</h3>
+
+      <h4 class="mini-title">2.1.1 AI工具使用</h4>
+      <ol class="num">
+        <li><strong>参与公司自研AI产品的优化</strong>：参与公司自研开发数据平台DataOps Nexus（下称OPS）产品的后续功能优化，灰度期间对产品功能提出改进建议，并可以做到利用AI对产品底层功能的开发。</li>
+        <li><strong>熟练使用AI产品</strong>：熟练使用公司自研AI产品或市场化AI产品进行数据分析或其他取数需求，如利用自然语言与其交互得到取数SQL或数据结果等操作。</li>
+      </ol>
+
+      <h4 class="mini-title">2.1.2 AI辅助分析</h4>
+      <p>1. 利用AI通过以下流程进行数据分析：</p>
+      <ol class="steps">
+        <li><span><strong>剖析定义问题和目标</strong>：结合业务场景分析问题和目标，确定要让AI回答什么，并根据分析经验确定几个分析思路。</span></li>
+        <li><span><strong>AI思路碰撞</strong>：将问题给到AI完善分析思路并确定可计算的指标。</span></li>
+        <li><span><strong>AI辅助取数</strong>：利用AI给到SQL口径，排查确认无误后得到分析数据。</span></li>
+        <li><span><strong>拆解归因</strong>：根据数据找出问题原因，下钻结论。</span></li>
+        <li><span><strong>AI报告撰写</strong>：利用AI辅助撰写分析报告并给到可行性建议。</span></li>
+      </ol>
+
+      <h3 class="sub-title" id="s2-2">2.2 AI小工具制作（以下HTML数据均为虚拟数据）</h3>
+
+      <h4 class="mini-title">2.2.1 数据表自动生成器</h4>
+      <p><span class="tag blue">背景</span>在处理中间表等工作过程中，需要手动进行标准化、确认数据口径以及写建表语句和需求文档给到数仓。故制作数据表自动生成器导入数据字段后一键生成需求文档。</p>
+      <p><span class="tag dark">成果</span></p>
+      <figure class="figure">
+        <a href="./page1.PNG" target="_blank" rel="noopener"><img src="./page1.PNG" alt="数据表自动生成器"></a>
+        <figcaption><span>数据表自动生成器</span><span class="hint">点击查看原图 ↗</span></figcaption>
+      </figure>
+
+      <h4 class="mini-title">2.2.2 数据分析看板建设</h4>
+      <p><span class="tag blue">背景</span>工作中常遇到重复性的分析场景，如AIGC周会上AIGC相关指标异动归因。故将重复性分析场景利用AI制作分析看板，便于每次分析。</p>
+      <p><span class="tag dark">成果</span></p>
+      <ol class="num">
+        <li><strong>SKILL.md：</strong><a class="inline-file" href="./SKILL.md" target="_blank" rel="noopener">SKILL.md <span class="arrow">↗</span></a></li>
+        <li><strong>看板：</strong><a class="inline-file" href="https://arrietty1975-code.github.io/aigc-weekly-dashboard/#w=13&amp;b=prev&amp;f=T" target="_blank" rel="noopener">https://arrietty1975-code.github.io/aigc-weekly-dashboard/#w=13&amp;b=prev&amp;f=T <span class="arrow">↗</span></a></li>
+      </ol>
+    </section>
+
+    <!-- ==================== 3. 工作业绩及成果 ==================== -->
+    <section class="card" id="s3">
+      <h2 class="sec-title">3. 工作业绩及成果</h2>
+      <p class="lead">期间主要工作内容包括日常数据需求、专题分析以及参与项目，具体内容包括：</p>
+
+      <h3 class="sub-title" id="s3-1">3.1 相关项目</h3>
+      <p>入职后实现精选自动化的多次迭代优化，并从0-1开展好价新工作流。</p>
+
+      <h4 class="mini-title">3.1.1 精选自动化</h4>
+      <p><span class="tag blue">项目背景</span>为提升好价内容精选效率与精准度，解决人工筛选标准不统一、时效性不足、优质内容漏选等问题，推进精选自动化流程项目，搭建先验打标 + 多节点后验优化的全流程自动化体系，实现AI辅助提效。</p>
+      <p><span class="tag dark">核心产出</span>经过多次迭代优化，构建完整精选自动化全流程。</p>
+      <ul class="clean">
+        <li><strong>a. 策略制定</strong>：项目以 GMV、CPS 为核心目标，构建三层自动化机制，实现多重筛选，得到最终精选内容。
+          <ul class="sub">
+            <li><strong>i. 先验模型</strong>：先验用 XGBoost 模型构建多目标模型并以预测结果按GMV：CPS 6:4 加权，结合分品类门槛完成初始打标。</li>
+            <li><strong>ii. 后验30分钟模型</strong>：后验 30 分钟同样利用XGBoost构建后验模型，计算文章预测得分，自动回捞前 2% 优质内容、剔除后 40% 低质内容。</li>
+            <li><strong>iii. 后验规则</strong>：后验 1 小时、3 小时、6 小时、12 小时直至24 小时以曝光、单曝电商点击以及互动为指标，按分位数门槛动态回捞与剔除，实现多重筛选。</li>
+          </ul>
+        </li>
+        <li><strong>b. 策略实施</strong>：完成模型特征配置、门槛值计算、中间表开发及项目落地，打通数据计算、模型预测、自动打标、回捞剔除至最终机器精选全链路。</li>
+        <li><strong>c. 策略评估</strong>：上线前后分别进行离线测算及效果评估，项目上线后机器精选率稳定在4%左右，机器打标篇均时长（文章发布到机器打标）实现在103分钟内完成，精选文章GMV占比稳定在70%以上，较人工打标期精选文章GMV占比提升超20pp，精选打标时长缩短185分钟。</li>
+      </ul>
+      <div class="callout"><p><span class="tag gold">下一步重点</span>进一步优化模型特征减少特征冗余，并持续观测精选效果。</p></div>
+      <figure class="figure">
+        <a href="./page2.png" target="_blank" rel="noopener"><img src="./page2.png" alt="精选自动化全流程"></a>
+        <figcaption><span>精选自动化全流程</span><span class="hint">点击查看原图 ↗</span></figcaption>
+      </figure>
+
+      <h4 class="mini-title">3.1.2 好价新工作流</h4>
+      <p><span class="tag blue">项目背景</span>好价新工作流项目是为降低好价内容举报率而启动的系统性优化工程。面对日益增长的审核需求、内容质量管控挑战，旨在通过智能化、标准化重构，实现机审拦截、核准、内容优化、举报等各流程全面提升。</p>
+      <p><span class="tag dark">核心产出</span></p>
+      <ul class="clean">
+        <li><strong>a. 机审拦截</strong>：为解决机审拦截后人工回捞率较高的问题，分析机审拦截后人工回捞价值，根据先验分探索机审拦截策略。</li>
+        <li><strong>b. 核准</strong>：
+          <ul class="sub">
+            <li><strong>i.</strong> 上线核准新策略，新策略上线后核准完成文章当日GMV占比维持在96%左右，累计GMV占比维持在90%左右，文章发布到核准入池时长由238分钟缩短至166分钟，减少72分钟。</li>
+            <li><strong>ii.</strong> 大促期间上线预售预告核准规则，并较为准确的测算大促高峰节点每小时核准所需人力并及时根据已发生节点进行人力调整，高峰节点核准文章当日GMV占比均达到94%以上。</li>
+            <li><strong>iii.</strong> 建设核准流程全套指标监控看板，以便每日每周观测数据，及时发现异动。</li>
+          </ul>
+        </li>
+        <li><strong>c. 内容优化</strong>：制定内容优化入池规则实现自动指派，评估内容优化AB实验效果。</li>
+        <li><strong>d. 举报</strong>：新举报流程上线后建设看板，并对举报率进行监控及异动分析。</li>
+      </ul>
+      <div class="callout"><p><span class="tag gold">下一步重点</span>协助产品侧上线AI快核项目，建设AI快核相关看板。</p></div>
+
+      <h3 class="sub-title" id="s3-2">3.2 专题分析</h3>
+      <p>入职后共完成10+篇专题分析，主要围绕好价内容、用户增长、异动归因等方面逐一探索。</p>
+
+      <h4 class="mini-title">3.2.1 付费新增用户人均CPS下降分析</h4>
+      <p><span class="tag blue">背景</span>新激活用户按照CPS口径计算的ROI180从2025-08明显下降，其中ROI180主要受人均CPS影响，故重点分析人均CPS下降原因。具体ROI数据见文档：</p>
+      <figure class="figure">
+        <a href="./page3.PNG" target="_blank" rel="noopener"><img src="./page3.PNG" alt="付费新增用户人均CPS拆分"></a>
+        <figcaption><span>付费新增用户人均CPS拆分</span><span class="hint">点击查看原图 ↗</span></figcaption>
+      </figure>
+      <p><span class="tag dark">核心产出</span></p>
+      <ul class="clean">
+        <li><strong>a.</strong> 拆分付费新增用户人均CPS=人均订单数 ✖ 客单价 ✖ 佣比：人均订单量和客单价从2025年8月开始均下降，佣比无下降趋势（自然新增用户和老用户也均呈相似趋势，可以排除付费新增用户数增多对人均CPS下降的影响）。</li>
+        <li><strong>b.</strong> 拆分付费新增用户下单品类发现：用户向低价、低频、一次性付费迁移，低客单高频品类（食品生鲜、日用百货）拉低付费新增用户购买频次，高客单低频品类（电脑数码）拉低付费新增用户单笔订单价。</li>
+        <li><strong>c.</strong> 计算付费新增用户订单数分位数发现：付费新增用户购买力下降，中高分位的付费新增用户也买得更少、更便宜，同时购买多单的订单占比下降出现复购断层。</li>
+      </ul>
+
+      <h4 class="mini-title">3.2.2 2026年9月AIGC千曝时长下降分析</h4>
+      <p><span class="tag blue">背景</span>2026年9月较2026年8月AIGC优化模型后千曝时长减少8.53分钟，相对下降13.04%，需进一步分析AIGC千曝时长在9月份下降的原因并探索AIGC千曝时长回到8月高点的方案。</p>
+      <p><span class="tag dark">核心产出</span></p>
+      <ul class="clean">
+        <li><strong>a.</strong> 拆分千曝时长 = 总时长 / 曝光 × 1000 = 点击率 × 单点击时长 × 1000：点击率贡献 89%，单点击时长贡献 11%。用户点进来后读得一样久，问题出在点不点。
+          <ul class="sub">
+            <li>拆分场景变化：下降发生在首页，搜索千曝时长没有掉。针对首页场景，继续拆分是否是分发的影响发现虽然AIGC发布量减少但首页AIGC曝光占比不降反升，故排除分发影响。</li>
+            <li>从文章供给侧出发AIGC文章总发布量从9月开始腰斩，其中高点击率的文章数减少超50%：拆分高点击文章数 = 文章总发布数 × 成材率（文章成为高点击文章的概率），总供给下降贡献65%。</li>
+            <li>拆分供给下降的影响：将当日曝光文章按照发布时间拆分，2-7天高点击文章的曝光占比减少达15%，空出的曝光转移至点击率较低的文章。</li>
+          </ul>
+        </li>
+      </ul>
+      <div class="callout"><p><span class="tag gold">下一步TODO</span>测算合理的AIGC需求量，当前发文量已难以适配现有曝光份额，需在供给量和曝光之间找到最优平衡。</p></div>
+      <p style="margin-top:16px;"><span class="tag blue">AIGC供给量测算</span>根据生命周期 +坑位轮换法（每天要补多少AIGC内容？）测算AIGC总需求量以及各兴趣需求量，并根据供需比判断当前供需是否平衡。</p>
+      <figure class="figure">
+        <a href="./page4.PNG" target="_blank" rel="noopener"><img src="./page4.PNG" alt="生命周期+坑位轮换法"></a>
+        <figcaption><span>生命周期+坑位轮换法</span><span class="hint">点击查看原图 ↗</span></figcaption>
+      </figure>
+      <p>把首页 AIGC 曝光文章看成一排坑位：当天有 S ₜ 篇文章在曝光，就有 S ₜ 个坑位；每篇文章从第一次曝光到最后一次曝光平均能占坑 L 天，到期就让位；所以每天约有 S ₜ ÷ L 个坑位到期，需要新文章补上。</p>
+
+      <h4 class="mini-title">3.2.3 长文封面优化效果回归</h4>
+      <p><span class="tag blue">背景</span>UGC 长文于 2026/11/20 上线封面优化（原封面当作者上传为4:3长图情况下会进行裁剪但部分裁剪不合理影响用户体验，新封面作者只上传1:1方图不再进行裁剪），由于该优化为用户体验向优化，故直接全量未进行实验。现需找到合理方式回归优化效果。</p>
+      <p><span class="tag dark">核心产出</span></p>
+      <ul class="clean">
+        <li><strong>a. 对照思路</strong>：以老版本用户浏览的老版本发布文章为对照组、新版本用户浏览的新版本发布文章为处理组，利用“新×新”命中优化、其余三格未命中的天然错位，嵌套扣除用户版本差异与文章版本差异后，用双重/三重差分（DID/DDD）估计封面优化的净效果。</li>
+      </ul>
+      <figure class="figure">
+        <a href="./page5.PNG" target="_blank" rel="noopener"><img src="./page5.PNG" alt="三重差分（DDD）原理示意"></a>
+        <figcaption><span>三重差分（DDD）原理示意</span><span class="hint">点击查看原图 ↗</span></figcaption>
+      </figure>
+      <ul class="clean">
+        <li><strong>b. 平行趋势检验</strong>：观察处理组和对照组在优化前期的变化趋势是否相同，其中CTR、单点击时长、千曝时长均通过平行趋势检验。</li>
+        <li><strong>c. 计算DDD效应</strong> = <span class="formula">DID_新文章 − DID_老文章=((新文新用post − 新用户pre) − (新文老用post − 老用户pre))-((老文新用post − 新用户pre) − (老文老用post − 老用户pre))</span>：CTR和千曝时长不显著提升，单点击时长不显著下降。</li>
+      </ul>
+      <div class="callout"><p><span class="tag gold">下一步建议</span>UGC长文封面优化没有表现出显著的正向结果，但也未对大盘造成显著负向影响，由于该优化为用户体验优化，故建议维持全量上线决策。</p></div>
+
+      <h3 class="sub-title" id="s3-3">3.3 日常数据需求</h3>
+      <p>主要承接好价与社区相关需求，3年期间共处理取数需求400+个，建设与修改看板60+个，构建中间表25+。</p>
+      <ol class="num">
+        <li><strong>大促支持</strong>：参与5次大促，多次支持奖励测算、目标值测算、预估值测算、公关数据取数及达芬奇看板验收等工作。准确测算大促高峰节点每小时核准所需人力并及时根据已发生节点进行人力调整，高峰节点核准文章当日GMV占比均达到98%以上。</li>
+        <li><strong>取数需求</strong>：完成400+个日常取数需求，涵盖好价、社区、搜索、商业化、用增等多方面，如好价编辑工作量统计、内容优化实验结果数据、AIGC场景攻略访谈用户圈选、全网观点复盘数据等需求。</li>
+        <li><strong>经管会数据</strong>：输出经管会指标数据13次，计算值得买APP DAU、下单MAU、日均APP端社区详情页阅读时长等13个指标的月环比、月同比及当月目标完成度，并进行异动归因。</li>
+        <li><strong>中间表</strong>：上线25+张中间表，中间表上线后不符合需求描述的错误次数&lt;=1次，0重大事故。</li>
+        <li><strong>看板建设</strong>：建设商业化、好价、社区、用增相关看板60+个，包含社区内容负反馈数据看板、商业化数据分析看板、现金发放全景图看板、好价文章活动数据看板等，满足业务统计需要；</li>
+        <li><strong>集团三项指数填报</strong>：完成B端指数数据自动化，每月完成C端和B-C连接指数数据填报与校验，共进行33次。</li>
+        <li><strong>组内分享</strong>：进行组内分享9次，涵盖AB实验、因果推断、XGBoost、主成分分析等多种知识。</li>
+      </ol>
+
+      <h3 class="sub-title" id="s3-4">组内分享附件</h3>
+      <div class="files">
+        <a class="file-card" href="./files/01-20230805-abtest.pdf" target="_blank" rel="noopener">
+          <span class="file-badge">PDF</span>
+          <span class="file-info"><b>20230805-ABtest理论分享</b><small>组内分享材料 · 点击查看</small></span>
+          <span class="file-arrow">↗</span>
+        </a>
+        <a class="file-card" href="./files/02-20230903-did.pdf" target="_blank" rel="noopener">
+          <span class="file-badge">PDF</span>
+          <span class="file-info"><b>20230903-DID因果推断原理及实践分享</b><small>组内分享材料 · 点击查看</small></span>
+          <span class="file-arrow">↗</span>
+        </a>
+        <a class="file-card" href="./files/03-20230714-xgboost.pdf" target="_blank" rel="noopener">
+          <span class="file-badge">PDF</span>
+          <span class="file-info"><b>20230714-基于XGboost的好价先验模型分享</b><small>组内分享材料 · 点击查看</small></span>
+          <span class="file-arrow">↗</span>
+        </a>
+        <a class="file-card" href="./files/04-20231227-pca.pdf" target="_blank" rel="noopener">
+          <span class="file-badge">PDF</span>
+          <span class="file-info"><b>20231227-主成分分析(PCA)原理及实践</b><small>组内分享材料 · 点击查看</small></span>
+          <span class="file-arrow">↗</span>
+        </a>
+        <a class="file-card" href="./files/05-20240520-threshold.pdf" target="_blank" rel="noopener">
+          <span class="file-badge">PDF</span>
+          <span class="file-info"><b>20240520-指标阈值确定分享</b><small>组内分享材料 · 点击查看</small></span>
+          <span class="file-arrow">↗</span>
+        </a>
+        <a class="file-card" href="./files/06-20240821-feature-selection.pdf" target="_blank" rel="noopener">
+          <span class="file-badge">PDF</span>
+          <span class="file-info"><b>20240821-特征选择分享</b><small>组内分享材料 · 点击查看</small></span>
+          <span class="file-arrow">↗</span>
+        </a>
+        <a class="file-card" href="./files/07-20250812-food-delivery.pdf" target="_blank" rel="noopener">
+          <span class="file-badge">PDF</span>
+          <span class="file-info"><b>20250812-外卖三国杀：千亿市场的多方博弈与生态重构</b><small>组内分享材料 · 点击查看</small></span>
+          <span class="file-arrow">↗</span>
+        </a>
+        <a class="file-card" href="./files/08-20251105-collaborative-filtering.pdf" target="_blank" rel="noopener">
+          <span class="file-badge">PDF</span>
+          <span class="file-info"><b>20251105-协同过滤模型基本原理分享</b><small>组内分享材料 · 点击查看</small></span>
+          <span class="file-arrow">↗</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ==================== 3. 优势与待提升 ==================== -->
+    <section class="card" id="s4">
+      <h2 class="sec-title">3. 优势与待提升</h2>
+      <p class="lead">经过三年的职场经历，可以成功跳脱学生思维看问题，不管在专业能力还是在通用能力方面都有所成长，但在一些方面仍有待提升。</p>
+
+      <h3 class="sub-title" id="s4-1">3.1 优势</h3>
+
+      <h4 class="mini-title">3.1.1 专业能力成长</h4>
+      <ul class="clean">
+        <li><strong>a. 数据处理与工程能力</strong>：熟练支撑日常取数、看板搭建、中间表开发全流程，3年处理需求400+、建设看板60+、上线中间表25+，零重大事故、错误率极低，具备稳定高效的数据交付与质量保障能力。</li>
+        <li><strong>b. 分析与建模能力</strong>：精通AB实验、XGBoost等方法，独立完成10+专题分析，可完成异动归因、模型搭建、策略评估，能把业务问题转化为可量化、可落地的数据方案。</li>
+        <li><strong>c. 项目落地与业务理解能力</strong>：深度参与精选自动化、好价新工作流等核心项目，从0到1参与流程设计、策略迭代、效果监控，深刻理解业务逻辑，可独立推动数据项目从需求到落地全流程。</li>
+      </ul>
+
+      <h4 class="mini-title">3.1.2 通用能力成长</h4>
+      <ul class="clean">
+        <li><strong>a. 跨部门协同能力</strong>：作为数据接口人，高效对接产品、运营、算法、数仓等团队，保障项目对齐、沟通顺畅、交付及时。</li>
+        <li><strong>b. 知识沉淀与分享能力</strong>：累计组内分享9次，覆盖实验、模型、工具、行业分析等主题，主动输出方法论，带动团队能力提升。</li>
+        <li><strong>c. 抗压与大促保障能力</strong>：参与5次大促支撑，完成测算、取数、看板验收等高优任务，可在高峰期稳定输出、保障业务数据需求。</li>
+      </ul>
+
+      <h4 class="mini-title">3.1.3 AI提效能力成长</h4>
+      <ul class="clean">
+        <li><strong>a. AI工具应用与共建能力</strong>：熟练使用公司自研AI产品DataOps Nexus及市场化AI工具完成取数、数据分析与报告撰写，形成“定义问题—AI思路碰撞—AI辅助取数—拆解归因—AI报告撰写”的标准化人机协作分析流程；深度参与DataOps Nexus灰度优化，提出产品改进建议并利用AI参与底层功能开发，具备从AI使用者到产品共建者的实践经验。</li>
+        <li><strong>b. AI工具开发与沉淀能力</strong>：针对高频、重复的数据工作场景，自主开发数据表自动生成器、AIGC周度分析看板等AI小工具，并沉淀SKILL.md方法文档，将数据口径确认、建表文档撰写、指标异动归因等经验固化为可复用的工具与流程，实现个人提效向团队能力复制的转变。</li>
+        <li><strong>c. AI与业务融合能力</strong>：将AI能力嵌入日常取数、专题分析、指标监控与项目推进全流程，在提升效率的同时坚持人工校验数据口径与结论，保证交付质量；持续关注AI在数据治理与智能分析中的应用，具备快速掌握新工具并转化为业务价值的潜力。</li>
+      </ul>
+
+      <h3 class="sub-title" id="s4-2">3.2 待提升</h3>
+      <div class="tbd-block">
+        <div class="tbd-item"><strong>1. 汇报与影响力</strong>：专题与项目成果的结构化表达、向上汇报、跨部门影响力仍需加强，提升数据结论的说服力与推动落地力度。</div>
+        <div class="tbd-item"><strong>2. 行业认知与技术深度</strong>：现有经验主要集中在互联网内容与电商场景，对跨行业的生产经营流程、专业数据口径及数据安全合规要求理解有限；同时AI应用多停留在工具使用与轻量开发层面，大模型工程化、数据治理体系化建设等能力仍需系统加强，以更快适应企业数字化转型与智能化升级的要求。</div>
+      </div>
+    </section>
+
+    <div class="footer">个人工作总结 · 李佳钰</div>
+  </main>
+</div>
+
+<script>
+(function(){
+  var links = Array.prototype.slice.call(document.querySelectorAll('.toc a[href^="#"]'));
+  var items = links.map(function(a){
+    var id = a.getAttribute('href').slice(1);
+    return {link: a, el: document.getElementById(id)};
+  }).filter(function(x){ return x.el; });
+  function spy(){
+    var y = window.scrollY + 140;
+    var cur = items.length ? items[0] : null;
+    for (var i = 0; i < items.length; i++){
+      var top = items[i].el.getBoundingClientRect().top + window.scrollY;
+      if (top <= y) cur = items[i];
+    }
+    items.forEach(function(it){ it.link.classList.toggle('active', cur && it.link === cur.link); });
+  }
+  window.addEventListener('scroll', spy, {passive:true});
+  window.addEventListener('resize', spy);
+  window.addEventListener('load', spy);
+})();
+</script>
+</body>
+</html>
